@@ -268,7 +268,7 @@ nav.tabs a[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
 
 <section class="view" id="trip" aria-labelledby="h-trip">
  <div class="mapc">
-  <svg id="map" viewBox="0 0 600 360" role="img" aria-label="路線示意圖：從新千歲往東到十勝、阿寒、摩周，再回清水和札幌。點紅點切換那一天。"></svg>
+  <svg id="map" viewBox="0 0 600 360" role="img" aria-label="路線示意圖：從新千歲往東到十勝、阿寒、摩周，再回中札內和札幌。點紅點切換那一天。"></svg>
   <span class="mapnote">路線示意，非實際道路</span>
  </div>
  <div class="deckbar">
@@ -281,7 +281,7 @@ nav.tabs a[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
 </section>
 
 <section class="view" id="stays" aria-labelledby="h-stays" hidden>
- <div class="vh"><h2 id="h-stays">住宿</h2><small>Airbnb 兩人總價<br>12/28 查還有空房</small></div>
+ <div class="vh"><h2 id="h-stays">住宿</h2><small>兩人總價<br>12/29 查還有空房</small></div>
  <div class="prog"><b id="bk">已訂 0 / 5</b><div class="bar"><i id="bkbar" style="width:0%"></i></div></div>
  <p class="lead">訂好一間就按「標記已訂」，會蓋上紅色印章，只記在這支手機。還沒訂的價格會變，以結帳頁為準。</p>
  <div id="stayList"></div>
@@ -338,7 +338,7 @@ nav.tabs a[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
  <footer>
   <b style="color:var(--ink)">關於這份行程</b>
   <ul>
-   <li>住宿價格是 Airbnb 搜尋頁或房源頁的兩人總價（新台幣、含所有費用），12/28 查過；備選裡標 12/25 的是當天的價。</li>
+   <li>住宿價格是 Airbnb 房源頁的兩人總價（新台幣、含所有費用），12/29 查過；中札內是 Jalan 的日圓價，用 0.208 換成台幣；備選裡標 12/25 的是當天的價。</li>
    <li>開車時間有寫來源的是觀光網站或房源寫的，其他是估計，冬天多抓 30 分鐘。</li>
    <li>天氣是日本氣象協會 tenki.jp 12/27 的預報，越接近出發越準。</li>
   </ul>
@@ -372,29 +372,28 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const GM=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const AB=(id,d)=>`https://www.airbnb.com/rooms/${id}?check_in=${d[0]}&check_out=${d[1]}&adults=2`;
+const LK=(o,g)=>o.url||AB(o.id,g.d);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const S={
  chitose:{t:'千歲',n:'12/31–1/2 · 2 晚',nights:2,d:['2026-12-31','2027-01-02'],list:[
-  {id:'10839453',img:'h_chitose',nm:'千歲住宅區獨棟的一樓，獨立入口',ar:'到新千歲約 15 分 · 房源說走路約 4 分有超市和超商 · 房東一家住二樓',r:'4.9（178）',tot:8803,rec:1},
+  {id:'10839453',img:'h_chitose',nm:'千歲住宅區獨棟的一樓，獨立入口',ar:'到新千歲約 15 分 · 房源說走路約 4 分有超市和超商 · 房東一家住二樓',r:'4.9（178）',tot:8801,rec:1},
   {id:'1379486275449533650',img:'h_chitose_apt',nm:'千歲站前新公寓（不是獨棟）',ar:'走路到 JR 千歲站 · 附近有居酒屋',r:'4.91（113）',tot:6123}]},
- makubetsu:{t:'幕別',n:'1/2 · 1 晚',nights:1,d:['2027-01-02','2027-01-03'],list:[
-  {id:'1747601139335953744',img:'o2',nm:'幕別獨棟小屋，2 個免費車位',ar:'到帶廣市區約 20 分 · 旅客精選',r:'5.0（11）',tot:3343,rec:1}]},
+ obihiro:{t:'帶廣',n:'1/2 · 1 晚',nights:1,d:['2027-01-02','2027-01-03'],list:[
+  {id:'1724403601441762183',img:'h_obihiro',nm:'帶廣站附近 50㎡ 整間公寓（不是獨棟）',ar:'走路到帶廣站 9 分 · 房源說超商走路 3 分 · 免費車位 · 1/1 前可免費取消',r:'4.83（23）',tot:3908,rec:1}]},
  akan:{t:'阿寒・津別',n:'1/3–1/5 · 2 晚',nights:2,d:['2027-01-03','2027-01-05'],list:[
-  {id:'1425790170855532409',img:'h_aioi',nm:'Aioi House 鄉下獨棟',ar:'房源寫開車 15 分到阿寒湖溫泉 · 住客說乾淨又新',r:'4.9（62）',tot:6735,rec:1}]},
- shimizu:{t:'十勝清水',n:'1/5–1/7 · 2 晚',nights:2,d:['2027-01-05','2027-01-07'],list:[
-  {id:'1038105142731841498',img:'s1',nm:'森林小木屋 Pine，附三溫暖',ar:'到トマム約 30 分 · 超讚房東 · 可免費取消',r:'4.77（64）',tot:4322,rec:1},
-  {id:'1061811521750303137',img:'h_tatami',nm:'森林和風小屋 TATAMI（12/25 的價）',ar:'同一位房東 · 暖桌、三溫暖',r:'4.76（34）',tot:3123},
-  {id:'1020634752113855693',img:'s3',nm:'鄉村獨棟 2 房（12/25 的價）',ar:'旅客精選',r:'4.85（39）',tot:5046}]},
+  {id:'1425790170855532409',img:'h_aioi',nm:'Aioi House 鄉下獨棟',ar:'房源寫開車 15 分到阿寒湖溫泉 · 住客說乾淨又新',r:'4.9（62）',tot:6717,rec:1}]},
+ nakasatsunai:{t:'中札內',n:'1/5–1/7 · 2 晚',nights:2,d:['2027-01-05','2027-01-07'],list:[
+  {id:'',url:'https://www.jalan.net/yad325239/plan/?stayYear=2027&stayMonth=1&stayDay=5&stayCount=2&adultNum=2&roomCount=1',site:'Jalan',img:'h_feriendorf',nm:'Ferien Dorf 森林木屋（スーペリア，有暖爐）',ar:'整棟 100㎡ · 屋內淋浴、沒有浴缸 · 免費泡園區溫泉 · 連住不含餐 ¥53,200',r:'Jalan 4.3（543）',tot:11066,rec:1}]},
  sapporo:{t:'札幌手稻',n:'1/7 · 1 晚',nights:1,d:['2027-01-07','2027-01-08'],list:[
-  {id:'800342176630818669',img:'h_teine',nm:'手稻獨棟，有停車場',ar:'到新千歲約 1 小時 10 分 · 超讚房東',r:'4.66（32）',tot:2956,rec:1},
+  {id:'800342176630818669',img:'h_teine',nm:'手稻獨棟，有停車場',ar:'到新千歲約 1 小時 10 分 · 超讚房東',r:'4.66（32）',tot:2952,rec:1},
   {id:'1762007531654875608',img:'p1',nm:'近薄野一房一廳（不是獨棟，12/25 的價）',ar:'中央區 · 逛街最方便',r:'4.95',tot:2588}]}
 };
 const SK=Object.keys(S);
 
 /* places: [lat, lon] for the schematic map */
-const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],mak:['幕別',42.91,143.36],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],aio:['Aioi',43.47,143.98],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],spr:['札幌',43.06,141.35],tei:['手稻',43.12,141.24]};
+const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],nks:['中札內',42.70,143.13],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],aio:['Aioi',43.47,143.98],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],spr:['札幌',43.06,141.35],tei:['手稻',43.12,141.24]};
 const D=[
  {d:'12/31',w:'四',h:'抵達新千歲，在千歲跨年',wx:'全道最穩的一天',h2:.25,car:'15 分',stay:'chitose',path:['cts','chi','tom','chi'],tl:[
   ['14:05','抵達新千歲國際線，1F 租車櫃台報到，搭接駁車到店','約 10–15 分','新千歳空港'],
@@ -409,14 +408,14 @@ const D=[
   ['風小時','附近超市補貨、把油加滿，準備明天出發'],
   ['晚上','查明天道東自動車道有沒有封路']],
   tip:'1/2 出發前查「北海道地區道路情報」和 NEXCO 東日本，有封路就晚點走。',warn:1},
- {d:'1/2',w:'六',h:'雪停後往十勝',wx:'道東轉晴 · 千歲一帶可能大雪',h2:2.5,car:'約 2.5 小時',stay:'makubetsu',path:['chi','tmm','shi','obi','mak'],tl:[
+ {d:'1/2',w:'六',h:'雪停後往十勝',wx:'道東轉晴 · 千歲一帶可能大雪',h2:2.5,car:'約 2.5 小時',stay:'obihiro',path:['chi','tmm','shi','obi'],tl:[
   ['10:00','確認道東道沒封路再出發'],
   ['','千歲恵庭 JCT 上道東自動車道往十勝','約 2 小時 30 分（visit-hokkaido 新千歲到帶廣）'],
   ['13:00','帶廣吃豚丼午餐','年初營業時間要再查','帯広 豚丼'],
-  ['15:00','幕別入住，天黑前到']],
+  ['15:00','帶廣站附近的公寓入住，天黑前到','房源說超商走路 3 分']],
   tip:'下午 4 點前後天黑，盡量在那之前到。'},
- {d:'1/3',w:'日',h:'阿寒湖，晚上看愛奴表演',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'akan',path:['mak','asy','akn','aio'],tl:[
-  ['09:30','退房，道東道到足寄 IC','約 1 小時'],
+ {d:'1/3',w:'日',h:'阿寒湖，晚上看愛奴表演',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'akan',path:['obi','asy','akn','aio'],tl:[
+  ['09:30','退房，音更帶廣 IC 上道東道到足寄 IC','約 1 小時（估計）'],
   ['10:30','國道 241 到阿寒湖溫泉','約 60 分（visit-hokkaido）','阿寒湖温泉'],
   ['午後','阿寒湖畔散步、愛奴村（免費逛）','','阿寒湖アイヌコタン'],
   ['15:00','開到 Aioi House 入住','約 15 分（房源寫的）'],
@@ -432,18 +431,18 @@ const D=[
   ['','鶴見台（免費）','','鶴見台 鶴居村'],
   ['15:30','回小屋，天黑前上山','約 1 小時 15 分']],
   tip:'這天開最多車。累的話二選一：只繞摩周湖一圈，或只去看鶴。'},
- {d:'1/5',w:'二',h:'往西到十勝清水的小木屋',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'shimizu',path:['aio','akn','asy','shi'],tl:[
+ {d:'1/5',w:'二',h:'往西到中札內的森林木屋',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'nakasatsunai',path:['aio','akn','asy','obi','nks'],tl:[
   ['09:30','退房，國道 241 到足寄 IC','約 1 小時 15 分'],
-  ['11:00','道東道到十勝清水 IC','約 1 小時 15 分'],
-  ['12:30','清水吃午餐、超市補貨'],
-  ['15:00','小木屋入住，晚上蒸三溫暖']]},
- {d:'1/6',w:'三',h:'トマム學單板（或換玩法）',wx:'預報還不確定',h2:1,car:'約 1 小時來回',same:'shimizu',plan:1,path:['shi','tmm','shi'],tl:[
-  ['08:30','清水出發往トマム','約 30 分','星野リゾート トマム'],
+  ['11:00','道東道往帶廣，接帶廣廣尾道到中札內 IC','約 1 小時 15 分（估計）'],
+  ['12:30','帶廣吃午餐、超市補貨','',''],
+  ['15:00','Ferien Dorf 木屋入住，晚上泡園區溫泉','溫泉 7:00–21:00，住客免費','フェーリエンドルフ 中札内']]},
+ {d:'1/6',w:'三',h:'トマム學單板（或換玩法）',wx:'預報還不確定',h2:2.3,car:'約 2 小時 20 分來回',same:'nakasatsunai',plan:1,path:['nks','tmm','nks'],tl:[
+  ['08:00','中札內出發往トマム','約 1 小時 10 分（估計）','星野リゾート トマム'],
   ['09:30','取租借雪具，上 LV1 私人課 120 分'],
   ['下午','在初級區自己練習'],
   ['晚上','想看冰之村可以晚點走（17:00 開）']]},
- {d:'1/7',w:'四',h:'滑半天，傍晚到札幌',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'sapporo',plan:2,path:['shi','tmm','spr','tei'],tl:[
-  ['08:30','退房，開到トマム'],
+ {d:'1/7',w:'四',h:'滑半天，傍晚到札幌',wx:'預報還不確定',h2:3.2,car:'約 3 小時 10 分',stay:'sapporo',plan:2,path:['nks','tmm','spr','tei'],tl:[
+  ['08:00','退房，開到トマム','約 1 小時 10 分（估計）'],
   ['09:00','滑到中午，還雪具'],
   ['13:30','トマム往札幌，16 點前後到','約 120 分（星野官網）'],
   ['晚上','札幌市區吃晚餐、逛街']],
@@ -459,11 +458,11 @@ const D=[
 const P=[
  {k:'單板滑雪',html:`<div class="box"><h4>租雪具（每人，トマム官網價）</h4><div class="kv"><span>單板＋雪靴 2 天</span><span>¥13,900</span><span>雪衣褲 2 天</span><span>¥8,000</span><span>1 日纜車</span><span>¥9,000</span><span>私人課 120 分，兩人</span><span>¥36,600</span></div><a class="lk" href="https://www.snowtomamu.jp/winter/en/ski/rental">租借價格 ↗</a></div>
  <div class="box"><h4>晚上去冰之村</h4><p>アイスヴィレッジ 12/20–3/10 每晚 17:00–22:00，入場 ¥600。</p><a class="lk" href="https://www.walkerplus.com/article/1450828/">冰之村介紹 ↗</a></div>
- <div class="box"><h4>備案：サホロ（新得）</h4><p>1 日纜車 ¥9,300、單板組 ¥8,800、雪衣 ¥4,950，從清水過去也近。</p><a class="lk" href="https://weathernews.jp/ski/spot/31202/">サホロ資訊 ↗</a></div>`},
- {k:'A 十勝慢遊',html:`<div class="box"><h4>1/6 帶廣＋冰之村</h4><ul><li>8:00–10:00 帶廣川冬季遊船 ¥8,000，要提前 3 天預約</li><li>中午帶廣吃豚丼</li><li>下午泡モール溫泉「アサヒ湯」¥550</li><li>傍晚到トマム冰之村 ¥600</li></ul><a class="lk" href="https://hoshinoresorts.com/jp/guide/area/hokkaidotohoku/hokkaido/tokachi/tokachi-fuyukanko/">十勝冬季觀光 ↗</a></div>
- <div class="box"><h4>1/7 早點到札幌</h4><p>清水早上出發，約 2 小時 20 分，下午整個逛札幌。住宿不用改。</p></div>`},
- {k:'B 支笏湖溫泉',html:`<div class="box"><h4>1/6 十勝放鬆</h4><ul><li>睡飽，在小木屋蒸三溫暖</li><li>下午帶廣「アサヒ湯」¥550</li></ul></div>
- <div class="box"><h4>1/7 支笏湖 → 札幌</h4><ul><li>清水開往支笏湖，約 2 小時 40 分</li><li>支笏湖遊客中心 9:30–16:30（冬季週二休）</li><li>湖畔丸駒溫泉泡湯，時間和費用要再查</li><li>傍晚開到札幌，約 1 小時</li></ul><a class="lk" href="https://www.visit-hokkaido.jp/spa/spot/detail_10627.html">丸駒溫泉 ↗</a></div>`}
+ <div class="box"><h4>備案：サホロ（新得）</h4><p>1 日纜車 ¥9,300、單板組 ¥8,800、雪衣 ¥4,950，從中札內過去約 1 小時。</p><a class="lk" href="https://weathernews.jp/ski/spot/31202/">サホロ資訊 ↗</a></div>`},
+ {k:'A 十勝慢遊',html:`<div class="box"><h4>1/6 帶廣＋冰之村</h4><ul><li>8:00–10:00 帶廣川冬季遊船 ¥8,000，要提前 3 天預約</li><li>中午帶廣吃豚丼（中札內到帶廣約 40 分）</li><li>下午泡モール溫泉「アサヒ湯」¥550</li><li>傍晚到トマム冰之村 ¥600</li></ul><a class="lk" href="https://hoshinoresorts.com/jp/guide/area/hokkaidotohoku/hokkaido/tokachi/tokachi-fuyukanko/">十勝冬季觀光 ↗</a></div>
+ <div class="box"><h4>1/7 早點到札幌</h4><p>中札內早上出發，約 3 小時（Jalan 寫的），下午逛札幌。住宿不用改。</p></div>`},
+ {k:'B 支笏湖溫泉',html:`<div class="box"><h4>1/6 十勝放鬆</h4><ul><li>睡飽，泡園區溫泉和芬蘭三溫暖（三溫暖要另外付費）</li><li>下午帶廣「アサヒ湯」¥550</li></ul></div>
+ <div class="box"><h4>1/7 支笏湖 → 札幌</h4><ul><li>中札內開往支笏湖，約 3 小時（估計）</li><li>支笏湖遊客中心 9:30–16:30（冬季週二休）</li><li>湖畔丸駒溫泉泡湯，時間和費用要再查</li><li>傍晚開到札幌，約 1 小時</li></ul><a class="lk" href="https://www.visit-hokkaido.jp/spa/spot/detail_10627.html">丸駒溫泉 ↗</a></div>`}
 ];
 
 const NOTES=[
@@ -472,6 +471,7 @@ const NOTES=[
  ['伊藤丹頂鶴保護區','12/26–1/1 休館，每週二、三也休。1/4（一）有開，休館日在外面的餵食場也能看。','https://tsuruimura.com/tsurui-ito-tancho-sanctuary/','保護區介紹 ↗'],
  ['阿寒湖イコロ劇場','12/31–1/2 休館。冬天 21:00 演「ロストカムイ」，¥2,200。','https://www.veltra.com/jp/a/172344','ロストカムイ票券 ↗'],
  ['摩周湖第一展望台','建物年末年始休館，展望台 24 小時開放，冬天停車免費。','https://www.visit-hokkaido.jp/spot/detail_10484.html','展望台介紹 ↗'],
+ ['Ferien Dorf 取消規定','Jalan 方案頁寫：入住前 7–5 天收 20%、4–3 天 30%、2–1 天 60%、當天或沒到 100%。訂之前在你選的方案再確認一次。','https://www.jalan.net/yad325239/plan/?stayYear=2027&stayMonth=1&stayDay=5&stayCount=2&adultNum=2&roomCount=1','Ferien Dorf 方案 ↗'],
  ['天黑和店家','下午 4 點前後天黑，長距離盡量白天開。元旦前後很多餐廳休息，出門前先查。']
 ];
 const TK=[['12/31 夜','樽前山神社初詣','免費',''],['1/3','イコロ劇場 ロストカムイ','¥2,200','21:00 場'],['1/4','摩周湖、硫黃山、砂湯','免費',''],['1/4','伊藤丹頂鶴保護區、鶴見台','免費','保護區可樂捐'],['1/6','トマム 冰之村','¥600','17:00–22:00'],['1/6','方案 A 帶廣川冬季遊船','¥8,000','要提前 3 天預約']];
@@ -500,7 +500,7 @@ const isB=k=>!!booked[k],nb=()=>SK.filter(isB).length;
 /* ---------- map ---------- */
 const W=600,H=360,xy=k=>{const p=PL[k];return [40+(p[2]-141.15)/(144.75-141.15)*(W-80),30+(43.68-p[1])/(43.68-42.55)*(H-60)]};
 const pathD=ks=>ks.map((k,i)=>{const [x,y]=xy(k);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
-const full=['cts','chi','tmm','shi','obi','mak','asy','akn','aio','msh','tsr','aio','akn','asy','shi','tmm','spr','tei','cts'];
+const full=['cts','chi','tmm','shi','obi','asy','akn','aio','msh','tsr','aio','akn','asy','obi','nks','tmm','spr','tei','cts'];
 const pinAt=i=>{const p=D[i].path;return p[p.length-1]};
 function drawMap(sel){
  const pins=D.map((x,i)=>({i,k:pinAt(i)}));
@@ -557,12 +557,12 @@ document.addEventListener('click',e=>{
 function drawStays(anim){
  $('bk').textContent=`已訂 ${nb()} / ${SK.length}`;$('bkbar').style.width=nb()/SK.length*100+'%';
  $('stayList').innerHTML=SK.map(k=>{const g=S[k],o=g.list.find(x=>x.rec),alts=g.list.filter(x=>!x.rec);return `<article class="stay" id="s-${k}">
-  <a href="${AB(o.id,g.d)}" class="ph"><img src="img/${o.img}.jpg" alt="${esc(o.nm)}" loading="lazy"><span class="r">★ ${esc(o.r)}</span>${isB(k)?`<span class="seal" style="${anim===k?'':'animation:none'}">已訂</span>`:''}</a>
+  <a href="${LK(o,g)}" class="ph"><img src="img/${o.img}.jpg" alt="${esc(o.nm)}" loading="lazy"><span class="r">★ ${esc(o.r)}</span>${isB(k)?`<span class="seal" style="${anim===k?'':'animation:none'}">已訂</span>`:''}</a>
   <div class="sh"><span class="dm">${esc(g.t)}</span><span class="dm">${esc(g.n)}</span></div>
   <h3>${esc(o.nm)}</h3><div class="ar">${esc(o.ar)}</div>
   <div class="price"><b>NT$${fmt(o.tot)}</b><span>${g.nights} 晚兩人總價 · 每晚約 NT$${fmt(o.tot/g.nights)}</span></div>
-  <div class="acts"><a class="btn p" href="${AB(o.id,g.d)}">在 Airbnb 看</a><button type="button" class="btn" data-book="${k}" aria-pressed="${isB(k)}">${isB(k)?'已訂好':'標記已訂'}</button></div>
-  ${alts.length?`<details class="alt"><summary>其他選擇（${alts.length}）</summary>${alts.map(a=>`<a class="mini" href="${AB(a.id,g.d)}"><img src="img/${a.img}.jpg" alt="" loading="lazy"><div><b>${esc(a.nm)}</b><span>★ ${esc(a.r)} · NT$${fmt(a.tot)} · ${esc(a.ar)}</span></div></a>`).join('')}</details>`:''}
+  <div class="acts"><a class="btn p" href="${LK(o,g)}">在 ${o.site||'Airbnb'} 看</a><button type="button" class="btn" data-book="${k}" aria-pressed="${isB(k)}">${isB(k)?'已訂好':'標記已訂'}</button></div>
+  ${alts.length?`<details class="alt"><summary>其他選擇（${alts.length}）</summary>${alts.map(a=>`<a class="mini" href="${LK(a,g)}"><img src="img/${a.img}.jpg" alt="" loading="lazy"><div><b>${esc(a.nm)}</b><span>★ ${esc(a.r)} · NT$${fmt(a.tot)} · ${esc(a.ar)}</span></div></a>`).join('')}</details>`:''}
  </article>`}).join('');
 }
 drawStays();
@@ -577,7 +577,7 @@ let book=null;
 const rate=()=>book&&book.rate>0?book.rate:0.208,nt=y=>Math.round(y*rate());
 const lodge=SK.reduce((a,k)=>a+S[k].list.find(o=>o.rec).tot,0);
 const EST=()=>[
- [['住宿 8 晚',lodge,'推薦的 5 個住處'],['油錢',nt(16600),'約 1,300 公里，估計'],['高速公路過路費',nt(9000),'估計'],['吃飯',nt(90000),'每人每天約 ¥5,000，估計'],['門票',nt(2*(2200+600)),'表演、冰之村'],['租雪具 2 天',nt(2*21900),'トマム官網價'],['單板私人課',nt(36600),'兩人 120 分'],['纜車',nt(2*(9000+7500)),'1 天＋半天']],
+ [['住宿 8 晚',lodge,'推薦的 5 個住處'],['油錢',nt(18500),'約 1,450 公里，估計'],['高速公路過路費',nt(9000),'估計'],['吃飯',nt(90000),'每人每天約 ¥5,000，估計'],['門票',nt(2*(2200+600)),'表演、冰之村'],['租雪具 2 天',nt(2*21900),'トマム官網價'],['單板私人課',nt(36600),'兩人 120 分'],['纜車',nt(2*(9000+7500)),'1 天＋半天']],
  [['住宿 8 晚',lodge,'推薦的 5 個住處'],['油錢',nt(18500),'多跑帶廣，估計'],['高速公路過路費',nt(9000),'估計'],['吃飯',nt(90000),'估計'],['門票',nt(2*(2200+600)),'表演、冰之村'],['帶廣川冬季遊船',nt(2*8000),'兩人']]];
 let est=LS.get('hk-est',0);if(est!==0&&est!==1)est=0;
 function drawEst(){const it=EST()[est],tot=it.reduce((a,x)=>a+x[1],0),mx=Math.max(...it.map(x=>x[1]));[0,1].forEach(j=>$('e'+j).setAttribute('aria-pressed',j===est));$('estTot').textContent='NT$'+fmt(Math.round(tot/100)*100);$('estPill').textContent=est?'不滑雪':'有滑雪';$('estRows').innerHTML=it.map(x=>`<div class="row"><span>${esc(x[0])}</span><b>NT$${fmt(x[1])}</b><div class="bar"><i style="width:${x[1]/mx*100}%"></i></div><small>${esc(x[2])}</small></div>`).join('');return tot}
