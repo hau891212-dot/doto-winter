@@ -95,6 +95,17 @@ h1,h2,h3,h4{margin:0;line-height:1.15}
 .map{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--red);text-decoration:none;min-height:34px;font-weight:500}
 .tip{margin:12px 0 0;padding:12px 14px;background:var(--snow);border-radius:14px;font-size:15px}
 .tip.r{background:var(--soft);color:var(--redd)}
+.eat{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:16px}
+.eat h4{margin:0 0 6px;font-size:15px}
+.eat ul{list-style:none;margin:0;padding:0}
+.eat li{padding:8px 0;border-top:1px solid var(--line)}
+.eat li:first-child{border-top:0}
+.eat b{font-size:15px}
+.eat .pr{color:var(--mute);font-size:13px;margin-left:6px}
+.eat small{display:block;color:var(--mute);font-size:13px}
+.eat .ny{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;margin-top:3px}
+.ny.ok{background:#e6f4ea;color:#1e6b34}.ny.no{background:var(--soft);color:var(--redd)}.ny.q{background:var(--snow);color:#444}
+.eat .note{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .tonight{margin-top:14px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--snow);text-decoration:none}
 .tonight img{width:72px;height:56px;object-fit:cover;border-radius:10px}
 .tonight b{display:block;font-size:15px}
@@ -396,10 +407,38 @@ const S={
 };
 const SK=Object.keys(S);
 
+/* food per stop: [name, what to eat, price, hours, new-year status (1 open / -1 closed / 0 unsure), status text, map query] */
+const F={
+ obi:{h:'帶廣吃什麼',n:'12/31–1/3 很多店休息。今晚和元旦最穩的是 Dormy Inn 晚上的免費拉麵和超市，下面的店出門前先打電話。',l:[
+  ['豚丼のぶたはげ（帶廣站內 ESTA）','豚丼 4 片','¥1,150','10:00–19:30，週四休',0,'過年營業沒寫，就在飯店走路範圍','豚丼のぶたはげ 帯広本店'],
+  ['元祖豚丼のぱんちょう（站前）','豚丼的發源店','¥1,450','11:00–19:00，週一和第 1、3 個週二休',-1,'年末年始休息；1/5 是第一個週二也休','元祖豚丼のぱんちょう'],
+  ['帶廣はげ天本店','豚丼 4 片，醬汁偏甜','¥1,300','11:00–15:00、17:00–20:00',-1,'年末年始休息','帯広はげ天 本店'],
+  ['ぶた丼のとん田','在地人最愛，開車約 10 分','¥960','11:00–18:00，賣完就關',-1,'年末年始休息，1/5 有沒有開要再查','ぶた丼のとん田'],
+  ['六花亭帶廣本店','現擠的酥酥派、萊姆葡萄夾心冰淇淋','看品項','9:00–18:00，1 樓全年無休',0,'官方寫全年無休，元旦當天時間沒寫','六花亭 帯広本店']]},
+ kus:{h:'釧路吃什麼（1/2 週六）',n:'1/2 是年初，市場和很多店可能還沒開，午餐出發前先查。',l:[
+  ['釧路和商市場','勝手丼：先買飯，再自己挑海鮮放上去','看你挑的配料','8:00–17:00，週日休',0,'年初什麼時候開市沒查到','釧路和商市場'],
+  ['レストラン泉屋 總本店','スパカツ：鐵盤義大利麵加豬排，釧路名物','約 ¥1,500','11:00–21:00，每月一個週二休',0,'過年營業沒寫','レストラン泉屋 総本店'],
+  ['鳥松','ザンギ（北海道炸雞）發源店，晚餐','¥580','17:00–翌 0:30，週日休',0,'過年營業沒寫，資料是 2017 年的','鳥松 釧路'],
+  ['釧路 Fisherman\'s Wharf MOO','幣舞橋旁，港の屋台晚上有好幾攤','看店家','屋台 17:00–24:00',0,'只寫元旦休館；岸壁炉ばた冬天沒開','釧路フィッシャーマンズワーフMOO']]},
+ akn:{h:'阿寒湖吃什麼',n:'湖畔的店冬天常要預約，下午會休息。',l:[
+  ['民藝喫茶 ポロンノ（愛奴村內）','愛奴料理：鹿肉套餐、ポッチェ披薩','價格沒寫','12:00–21:00，中間可能休息',0,'冬天要先預約，過年營業沒寫','民芸喫茶ポロンノ'],
+  ['奈辺久','公魚天丼、姬鱒鮭魚卵丼','價格沒寫','11:00–14:00，週二休',0,'過年營業沒寫；1/5 是週二休','郷土料理 奈辺久']]},
+ tes:{h:'1/4 午餐',n:'',l:[
+  ['弟子屈ラーメン 總本店','弟子屈醬油拉麵','¥980','11:00–20:00',1,'只有元旦休，1/4 有開','弟子屈ラーメン 弟子屈総本店']]},
+ obi5:{h:'1/5 午餐（帶廣）',n:'1/5 是週二：はなとかち、ぱんちょう都休。最保險是站內的ぶたはげ，或直接去超市買兩晚的食材。',l:[
+  ['豚丼のぶたはげ（帶廣站內 ESTA）','豚丼 4 片','¥1,150','10:00–19:30，週四休',0,'年初營業沒寫','豚丼のぶたはげ 帯広本店'],
+  ['ぶた丼のとん田','在地人最愛','¥960','11:00–18:00',0,'過年後哪天開要再查','ぶた丼のとん田']]},
+ tom:{h:'苫小牧吃什麼',n:'苫小牧是全日本北寄貝產量最多的地方，必吃北寄貝咖哩。',l:[
+  ['刺身居酒屋 なか善 本店','1/7 晚餐：活北寄貝、海鮮，有包廂','約 ¥4,000–5,000','晚上營業，週日休',0,'1/7 是週四，營業時間要先打電話','刺身居酒屋 なか善 本店'],
+  ['マルトマ食堂（市場 1 樓）','1/8 早餐：北寄貝咖哩、マルトマ丼、北寄拉麵','約 ¥1,000–2,000','5:00–14:00，週日和國定假日休',0,'1/8 是週五，年初營業沒寫；常要排隊','マルトマ食堂'],
+  ['ぷらっとみなと市場','好幾家北寄貝咖哩、海鮮丼，早上就開','約 ¥1,000–3,000','各店不同',0,'年初營業沒寫','ぷらっとみなと市場']]}
+};
+
+
 /* places: [lat, lon] for the schematic map */
 const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],mem:['芽室',42.91,143.05],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],aio:['Aioi',43.47,143.98],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],kus:['釧路',42.98,144.38],spr:['札幌',43.06,141.35],tei:['手稻',43.12,141.24]};
 const D=[
- {d:'12/31',w:'四',h:'取車直接開到帶廣跨年',wx:'全道最穩的一天',h2:2.5,car:'約 2.5 小時',stay:'obihiro',path:['cts','chi','tmm','shi','obi'],tl:[
+ {d:'12/31',eat:'obi',w:'四',h:'取車直接開到帶廣跨年',wx:'全道最穩的一天',h2:2.5,car:'約 2.5 小時',stay:'obihiro',path:['cts','chi','tmm','shi','obi'],tl:[
   ['14:05','抵達新千歲國際線，1F 租車櫃台報到，搭接駁車到店','約 10–15 分','新千歳空港'],
   ['15:00','取車，在機場附近超商買水和零食'],
   ['15:30','千歲 IC 上道東自動車道往十勝','約 2 小時 30 分（visit-hokkaido 新千歲到帶廣）'],
@@ -408,20 +447,20 @@ const D=[
   ['晚上','附近超市買年越しそば，在飯店跨年','晚上飯店有免費拉麵'],
   ['23:30','開到帶廣神社初詣，0 點過後就能參拜','約 10 分（估計）· 約 150 個車位','帯廣神社']],
   tip:'開車的人不喝酒。到帶廣後如果風雪變大，就在飯店跨年，1/1 下午再去神社。'},
- {d:'1/1',w:'五',h:'元旦暴風雪，在帶廣休息',wx:'暴風雪 · 警報級強風',storm:1,h2:0,car:'不開車',same:'obihiro',path:['obi'],tl:[
+ {d:'1/1',eat:'obi',w:'五',h:'元旦暴風雪，在帶廣休息',wx:'暴風雪 · 警報級強風',storm:1,h2:0,car:'不開車',same:'obihiro',path:['obi'],tl:[
   ['全天','預報全北海道強風大雪，道東也會下大雪，這天不開長途'],
   ['白天','睡飽、泡溫泉、在飯店看雪'],
   ['風小時','附近溫泉或超市走走，把油加滿'],
   ['晚上','看 1/2 的天氣，決定要不要出門']],
   tip:'元旦很多餐廳休息，12/31 先把兩天的食物買好。',warn:1},
- {d:'1/2',w:'六',h:'往東開到釧路看夕陽',wx:'道東轉晴',h2:2,car:'約 2 小時',stay:'kushiro',path:['obi','kus'],tl:[
+ {d:'1/2',eat:'kus',w:'六',h:'往東開到釧路看夕陽',wx:'道東轉晴',h2:2,car:'約 2 小時',stay:'kushiro',path:['obi','kus'],tl:[
   ['10:00','退房，看路況沒問題就出發'],
   ['','音更帶廣 IC 上道東道往阿寒 IC，再開到釧路','約 2 小時（估計）'],
   ['12:30','釧路市區吃午餐','年初很多店休息，出發前先查',''],
   ['15:00','スーパーホテル入住，先泡溫泉','溫泉 15:00 開'],
   ['15:30','幣舞橋看夕陽，4 點前後日落','世界三大夕陽之一','幣舞橋']],
   tip:'這天開的路都是平地，比較好開。'},
- {d:'1/3',w:'日',h:'丹頂鶴、阿寒湖，晚上看愛奴表演',wx:'預報還不確定',h2:2.3,car:'約 2 小時 20 分',stay:'akan',path:['kus','tsr','akn','aio'],tl:[
+ {d:'1/3',eat:'akn',w:'日',h:'丹頂鶴、阿寒湖，晚上看愛奴表演',wx:'預報還不確定',h2:2.3,car:'約 2 小時 20 分',stay:'akan',path:['kus','tsr','akn','aio'],tl:[
   ['09:00','吃完飯店早餐，往鶴居','約 50 分（估計）'],
   ['10:00','鶴見台看丹頂鶴（免費）','','鶴見台 鶴居村'],
   ['','伊藤丹頂鶴保護區（免費）','1/3 有開','鶴居・伊藤タンチョウサンクチュアリ'],
@@ -430,7 +469,7 @@ const D=[
   ['15:30','開到 Aioi House 入住','約 15 分（房源寫的）'],
   ['21:00','イコロ劇場「ロストカムイ」¥2,200','約 30 分的表演','阿寒湖アイヌシアター イコロ']],
   tip:'イコロ劇場 12/31–1/2 休館，1/3 有演。'},
- {d:'1/4',w:'一',h:'摩周湖、硫黃山、屈斜路湖',wx:'預報還不確定',h2:2.8,car:'約 2 小時 50 分',same:'akan',path:['aio','msh','aio'],tl:[
+ {d:'1/4',eat:'tes',w:'一',h:'摩周湖、硫黃山、屈斜路湖',wx:'預報還不確定',h2:2.8,car:'約 2 小時 50 分',same:'akan',path:['aio','msh','aio'],tl:[
   ['08:30','出發往川湯溫泉','約 1 小時 15 分'],
   ['09:45','摩周湖第一展望台（免費）','早一點去比較不會起霧','摩周湖第一展望台'],
   ['','硫黃山（免費）','','硫黄山 弟子屈'],
@@ -438,7 +477,7 @@ const D=[
   ['13:00','川湯或弟子屈吃午餐'],
   ['15:00','回小屋，天黑前到','約 1 小時 15 分']],
   tip:'丹頂鶴移到 1/3 看，這天開車比較少，可以慢慢玩。'},
- {d:'1/5',w:'二',h:'往西到芽室的木屋，看日高山脈',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'nakasatsunai',path:['aio','akn','asy','obi','mem'],tl:[
+ {d:'1/5',eat:'obi5',w:'二',h:'往西到芽室的木屋，看日高山脈',wx:'預報還不確定',h2:2.5,car:'約 2.5 小時',stay:'nakasatsunai',path:['aio','akn','asy','obi','mem'],tl:[
   ['09:30','退房，國道 241 到足寄 IC','約 1 小時 15 分'],
   ['11:00','道東道往芽室 IC','約 1 小時（估計）'],
   ['12:30','帶廣或芽室吃午餐，超市買兩晚的食材（木屋不供餐，有廚房）','',''],
@@ -448,13 +487,13 @@ const D=[
   ['09:30','取租借雪具，上 LV1 私人課 120 分'],
   ['下午','在初級區自己練習'],
   ['晚上','想看冰之村可以晚點走（17:00 開）']]},
- {d:'1/7',w:'四',h:'滑半天，傍晚到苫小牧海邊小屋',wx:'預報還不確定',h2:3,car:'約 3 小時',stay:'sapporo',plan:2,path:['mem','tmm','tom'],tl:[
+ {d:'1/7',eat:'tom',w:'四',h:'滑半天，傍晚到苫小牧海邊小屋',wx:'預報還不確定',h2:3,car:'約 3 小時',stay:'sapporo',plan:2,path:['mem','tmm','tom'],tl:[
   ['08:00','10 點前退房，開到トマム','約 1 小時（估計）'],
   ['09:00','滑到中午，還雪具'],
   ['13:30','トマム往苫小牧，16 點前後到','約 2 小時（估計）'],
   ['晚上','苫小牧市區吃晚餐，順便買隔天早餐','小屋不能用明火煮東西','苫小牧']],
   tip:'行李整理好放車上再去滑雪。'},
- {d:'1/8',w:'五',h:'海邊早上，回機場',wx:'',h2:0.7,car:'約 40 分',path:['tom','cts'],tl:[
+ {d:'1/8',eat:'tom',w:'五',h:'海邊早上，回機場',wx:'',h2:0.7,car:'約 40 分',path:['tom','cts'],tl:[
   ['上午','看海、整理行李，11:00 前出發'],
   ['11:00','往新千歲，路上加油','約 40 分（房東寫的）','新千歳空港'],
   ['12:30','還車，搭接駁車到機場','約 15 分'],
@@ -522,6 +561,8 @@ function drawMap(sel){
 
 /* ---------- deck ---------- */
 const plan=()=>{const p=LS.get('hk-plan',0);return p>=0&&p<3?p:0};
+const NYT={1:['ok','過年有開'],'-1':['no','過年休息'],0:['q','過年要先查']};
+const eatBox=f=>`<div class="eat"><h4>${esc(f.h)}</h4><ul>${f.l.map(r=>{const t=NYT[r[4]];return `<li><b>${esc(r[0])}</b><span class="pr">${esc(r[2])}</span><small>${esc(r[1])}</small><small>${esc(r[3])}</small><span class="ny ${t[0]}">${t[1]}：${esc(r[5])}</span> <a class="map" href="${GM(r[6])}">在地圖開啟 ↗</a></li>`}).join('')}</ul>${f.n?`<p class="note">${esc(f.n)}</p>`:''}</div>`;
 const stayRow=k=>{const g=S[k],o=g.list.find(x=>x.rec);return `<a class="tonight" href="#stays" data-go="s-${k}"><img src="img/${o.img}.jpg" alt="" loading="lazy"><div><b>今晚住${esc(g.t)}</b><span>${esc(g.n)} · NT$${fmt(o.tot)}</span></div><span class="st ${isB(k)?'ok':'no'}">${isB(k)?'已訂':'未訂'}</span></a>`};
 let cur=Math.max(0,Math.min(8,todayIdx>=0?todayIdx:LS.get('hk-day',0)));
 function drawDeck(){
@@ -533,6 +574,7 @@ function drawDeck(){
   ${x.tip?`<p class="tip${x.warn?' r':''}">${esc(x.tip)}</p>`:''}
   ${x.plan===1?`<div class="seg" role="group" aria-label="1/6–1/7 玩法">${P.map((p,j)=>`<button type="button" data-plan="${j}" aria-pressed="${j===plan()}">${esc(p.k)}</button>`).join('')}</div><div class="pbox" id="pbox">${P[plan()].html}</div>`:''}
   ${x.plan===2?`<p class="tip">1/6–1/7 的玩法在上一天切換，住宿都不用改。</p>`:''}
+  ${x.eat?eatBox(F[x.eat]):''}
   ${x.stay?stayRow(x.stay):''}
  </article>`).join('');
  $('dots').innerHTML=D.map((x,i)=>`<button type="button" data-dot="${i}" aria-label="第 ${i+1} 天 ${x.d}" aria-current="${i===cur}"><i></i></button>`).join('');
