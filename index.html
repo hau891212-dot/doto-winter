@@ -272,14 +272,14 @@ nav.tabs a[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
 <header class="hero"><canvas id="snow" aria-hidden="true"></canvas><div class="wrap">
  <div class="top"><span>12.31 – 1.8 · 兩人 · 9 天 8 夜</span><span class="count" id="count">出發倒數</span></div>
  <h1>道東冬日自駕</h1>
- <p>帶廣跨年・釧路・丹頂鶴與阿寒森林小屋・摩周・十勝木屋・トマム・苫小牧</p>
+ <p>上士幌跨年・釧路・丹頂鶴與阿寒森林小屋・摩周・十勝木屋・トマム・苫小牧</p>
 </div></header>
 
 <main class="wrap">
 
 <section class="view" id="trip" aria-labelledby="h-trip">
  <div class="mapc">
-  <svg id="map" viewBox="0 0 600 360" role="img" aria-label="路線示意圖：從新千歲往東到帶廣跨年，再到釧路、鶴居、阿寒、摩周，回芽室和苫小牧。點紅點切換那一天。"></svg>
+  <svg id="map" viewBox="0 0 600 360" role="img" aria-label="路線示意圖：從新千歲往東到上士幌跨年，再到釧路、鶴居、阿寒、摩周，回芽室和苫小牧。點紅點切換那一天。"></svg>
   <span class="mapnote">路線示意，非實際道路</span>
  </div>
  <div class="deckbar">
@@ -388,12 +388,11 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const S={
- obihiro:{t:'帶廣',n:'12/31–1/2 · 2 晚',nights:2,d:['2026-12-31','2027-01-02'],list:[
-  {id:'',url:'https://www.booking.com/hotel/jp/dormy-inn-obihiro.zh-tw.html',site:'Booking',img:'h_dormy',nm:'Dormy Inn 帶廣（多美迎，溫泉商旅）',ar:'天然溫泉大浴場 · 晚上有免費拉麵 · 早餐另付每人約 NT$406 · 訂房時線上付全額，取消要付第一晚 · 住客說停車 ¥800（未確認）· 價格已含 10% 稅',r:'Booking 8.3（880）',tot:4470,rec:1},
-  {id:'1420146778339500192',img:'h_obihiro3',nm:'帶廣住宅區 65㎡ 兩房公寓',ar:'有浴缸、洗衣機、廚房 · 免費車位 · 住客說 7-11 走路就到',r:'4.74（81）',tot:4885}]},
- kushiro:{t:'釧路',n:'1/2 · 1 晚',nights:1,d:['2027-01-02','2027-01-03'],list:[
-  {id:'',url:'https://www.jalan.net/yad318418/plan/?stayYear=2027&stayMonth=1&stayDay=2&stayCount=1&adultNum=2&roomCount=1',site:'Jalan',img:'h_kushiro',nm:'スーパーホテル釧路・黒金（商務旅館，エクストラ雙人床房）',ar:'含早餐 · 天然溫泉大浴場 15:00–翌 9:00 · 2019 年翻新 · 有停車場 · ¥8,360 是 12/31 前訂的特價方案',r:'Jalan 4.3（2,275）',tot:1739,rec:1},
-  {id:'',url:'https://www.booking.com/hotel/jp/guest-house-heartn-tree.zh-tw.html',site:'Booking',img:'h_heartntree',nm:'備案：鶴居 心樹鄉村民宿（Heart\'n Tree）',ar:'含兩人早晚餐 · 共用衛浴 · 早上就在丹頂鶴旁邊 · 扣掉一頓晚餐（約 NT$1,200，估計），比 Super Hotel 實際多約 NT$5,100',r:'Booking 9.2（81）',tot:8086}]},
+ obihiro:{t:'上士幌',n:'12/31 · 1 晚（已住）',nights:1,done:1,d:['2026-12-31','2027-01-01'],list:[
+  {id:'',url:'',site:'',img:'',nm:'上士幌的飯店（你們自己訂的）',ar:'12/31 已入住 · 1/1 那晚已請飯店取消',r:'',tot:0,rec:1}]},
+ kushiro:{t:'釧路',n:'1/1–1/3 · 2 晚',nights:2,d:['2027-01-01','2027-01-03'],list:[
+  {id:'',url:'https://www.jalan.net/yad318418/plan/?stayYear=2027&stayMonth=1&stayDay=1&stayCount=2&adultNum=2&roomCount=1',site:'Jalan',img:'h_kushiro',nm:'建議（還沒訂）：スーパーホテル釧路・黒金',ar:'1/1 早上還有房 · 兩晚兩人 ¥16,000–18,600，線上付款エクストラ房 ¥17,000 · 含早餐 · 天然溫泉 · 有露天停車場 · 釧路站走路 5 分',r:'Jalan 4.3（2,275）',tot:3536,rec:1},
+  {id:'',url:'https://www.jalan.net/yad363688/plan/?stayYear=2027&stayMonth=1&stayDay=1&stayCount=2&adultNum=2&roomCount=1',site:'Jalan',img:'',nm:'備案（還沒訂）：Dormy Inn PREMIUM 釧路',ar:'1/1 一晚兩人 ¥10,000 起不含早餐，雙床房 ¥13,500 只剩幾間 · 13 樓溫泉和三溫暖 · 停車一晚 ¥1,000 先到先停 · 晚上有免費拉麵 · 1/2 價格沒查，總價是估的',r:'Jalan 4.4（210）',tot:4160}]},
  akan:{t:'阿寒・津別',n:'1/3–1/5 · 2 晚',nights:2,d:['2027-01-03','2027-01-05'],list:[
   {id:'1425790170855532409',img:'h_aioi',nm:'Aioi House 鄉下獨棟',ar:'房源寫開車 15 分到阿寒湖溫泉 · 住客說乾淨又新',r:'4.9（62）',tot:6697,rec:1}]},
  nakasatsunai:{t:'芽室',n:'1/5–1/7 · 2 晚',nights:2,d:['2027-01-05','2027-01-07'],list:[
@@ -436,30 +435,25 @@ const F={
 
 
 /* places: [lat, lon] for the schematic map */
-const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],mem:['芽室',42.91,143.05],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],aio:['Aioi',43.47,143.98],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],kus:['釧路',42.98,144.38],spr:['札幌',43.06,141.35],tei:['手稻',43.12,141.24]};
+const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],kmh:['上士幌',43.23,143.3],mem:['芽室',42.91,143.05],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],aio:['Aioi',43.47,143.98],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],kus:['釧路',42.98,144.38],spr:['札幌',43.06,141.35],tei:['手稻',43.12,141.24]};
 const D=[
- {d:'12/31',eat:'obi',w:'四',h:'取車直接開到帶廣跨年',wx:'全道最穩的一天',h2:2.5,car:'約 2.5 小時',stay:'obihiro',path:['cts','chi','tmm','shi','obi'],tl:[
-  ['14:05','抵達新千歲國際線，1F 租車櫃台報到，搭接駁車到店','約 10–15 分','新千歳空港'],
-  ['15:00','取車，在機場附近超商買水和零食'],
-  ['15:30','千歲 IC 上道東自動車道往十勝','約 2 小時 30 分（visit-hokkaido 新千歲到帶廣）'],
-  ['16:00','天開始黑，トマム到清水是山路，開慢一點','途中可在占冠 PA 休息'],
-  ['18:00','到帶廣 Dormy Inn 入住，先泡溫泉','帶廣站旁'],
-  ['晚上','附近超市買年越しそば，在飯店跨年','晚上飯店有免費拉麵'],
-  ['23:30','開到帶廣神社初詣，0 點過後就能參拜','約 10 分（估計）· 約 150 個車位','帯廣神社']],
-  tip:'開車的人不喝酒。到帶廣後如果風雪變大，就在飯店跨年，1/1 下午再去神社。'},
- {d:'1/1',eat:'obi',w:'五',h:'元旦暴風雪，在帶廣休息',wx:'暴風雪 · 警報級強風',storm:1,h2:0,car:'不開車',same:'obihiro',path:['obi'],tl:[
-  ['全天','預報全北海道強風大雪，道東也會下大雪，這天不開長途'],
-  ['白天','睡飽、泡溫泉、在飯店看雪'],
-  ['風小時','附近溫泉或超市走走，把油加滿'],
-  ['晚上','看 1/2 的天氣，決定要不要出門']],
-  tip:'元旦很多餐廳休息，12/31 先把兩天的食物買好。',warn:1},
- {d:'1/2',eat:'kus',w:'六',h:'往東開到釧路看夕陽',wx:'道東轉晴',h2:2,car:'約 2 小時',stay:'kushiro',path:['obi','kus'],tl:[
-  ['10:00','退房，看路況沒問題就出發'],
-  ['','音更帶廣 IC 上道東道往阿寒 IC，再開到釧路','約 2 小時（估計）'],
-  ['12:30','釧路市區吃午餐','年初很多店休息，出發前先查',''],
-  ['15:00','スーパーホテル入住，先泡溫泉','溫泉 15:00 開'],
-  ['15:30','幣舞橋看夕陽，4 點前後日落','世界三大夕陽之一','幣舞橋']],
-  tip:'這天開的路都是平地，比較好開。'},
+ {d:'12/31',w:'四',h:'取車開到上士幌跨年',wx:'全道最穩的一天',h2:2.8,car:'約 3 小時（估計）',stay:'obihiro',path:['cts','chi','tmm','shi','kmh'],tl:[
+  ['14:05','抵達新千歲，取車'],
+  ['','道東自動車道往十勝，開到上士幌'],
+  ['晚上','住上士幌的飯店跨年']],
+  tip:'已完成。1/1 那晚已請飯店取消。'},
+ {d:'1/1',eat:'kus',w:'五',h:'上士幌直接開到釧路，天黑前到',wx:'釧路強風注意報 · 18 點後風變大',h2:2.8,car:'約 2 小時 50 分（估計）',stay:'kushiro',path:['kmh','asy','kus'],tl:[
+  ['10:00','退房，加滿油、買點吃的再出發','元旦很多店休息'],
+  ['','往足寄、阿寒方向開到釧路，中途找休息站上廁所','路線和時間是估的，出發前看 Google 地圖'],
+  ['14:30','到釧路，先入住，泡溫泉','還沒訂房：建議 Super Hotel 住到 1/3'],
+  ['15:30','風不大的話去幣舞橋看夕陽，4 點前後日落','世界三大夕陽之一','幣舞橋'],
+  ['18:00','之後西風變強，留在飯店附近吃飯','Yahoo天気 1/1 09:00：18 點約 12 m/s、21 點約 17 m/s']],
+  tip:'釧路只有強風注意報，沒有警報。天黑前到最安全；風雪變大就先停在休息站或超商等一下。',warn:1},
+ {d:'1/2',eat:'kus',w:'六',h:'釧路多待一天，慢慢玩',wx:'道東轉晴',h2:0.5,car:'市區短程',same:'kushiro',path:['kus'],tl:[
+  ['09:00','睡飽，吃飯店早餐'],
+  ['白天','釧路市區逛逛、吃海鮮，年初很多店休息，出門前先查','下面「吃什麼」有標過年營業'],
+  ['傍晚','天氣好再去幣舞橋看一次夕陽','','幣舞橋']],
+  tip:'原本 1/2 的開車路段已經在 1/1 開完，這天很輕鬆。1/3 照原計畫往鶴居和阿寒。'},
  {d:'1/3',eat:'akn',w:'日',h:'丹頂鶴、阿寒湖，晚上看愛奴表演',wx:'預報還不確定',h2:2.3,car:'約 2 小時 20 分',stay:'akan',path:['kus','tsr','akn','aio'],tl:[
   ['09:00','吃完飯店早餐，往鶴居','約 50 分（估計）'],
   ['10:00','鶴見台看丹頂鶴（免費）','','鶴見台 鶴居村'],
@@ -541,7 +535,7 @@ function setWeather(i){const st=!!D[i].storm;heavy=st?2.2:1;wind=st?1.6:.3;seed(
 
 /* ---------- booked ---------- */
 let booked=LS.get('hk-booked',{});
-const isB=k=>!!booked[k],nb=()=>SK.filter(isB).length;
+const isB=k=>!!booked[k]||!!S[k].done,nb=()=>SK.filter(isB).length;
 
 /* ---------- map ---------- */
 const W=600,H=360,xy=k=>{const p=PL[k];return [40+(p[2]-141.15)/(144.75-141.15)*(W-80),30+(43.68-p[1])/(43.68-42.55)*(H-60)]};
@@ -563,7 +557,7 @@ function drawMap(sel){
 const plan=()=>{const p=LS.get('hk-plan',0);return p>=0&&p<3?p:0};
 const NYT={1:['ok','過年有開'],'-1':['no','過年休息'],0:['q','過年要先查']};
 const eatBox=f=>`<div class="eat"><h4>${esc(f.h)}</h4><ul>${f.l.map(r=>{const t=NYT[r[4]];return `<li><b>${esc(r[0])}</b><span class="pr">${esc(r[2])}</span><small>${esc(r[1])}</small><small>${esc(r[3])}</small><span class="ny ${t[0]}">${t[1]}：${esc(r[5])}</span> <a class="map" href="${GM(r[6])}">在地圖開啟 ↗</a></li>`}).join('')}</ul>${f.n?`<p class="note">${esc(f.n)}</p>`:''}</div>`;
-const stayRow=k=>{const g=S[k],o=g.list.find(x=>x.rec);return `<a class="tonight" href="#stays" data-go="s-${k}"><img src="img/${o.img}.jpg" alt="" loading="lazy"><div><b>今晚住${esc(g.t)}</b><span>${esc(g.n)} · NT$${fmt(o.tot)}</span></div><span class="st ${isB(k)?'ok':'no'}">${isB(k)?'已訂':'未訂'}</span></a>`};
+const stayRow=k=>{const g=S[k],o=g.list.find(x=>x.rec),ok=isB(k)||g.done;return `<a class="tonight" href="#stays" data-go="s-${k}">${o.img?`<img src="img/${o.img}.jpg" alt="" loading="lazy">`:''}<div><b>今晚住${esc(g.t)}</b><span>${esc(g.n)}${o.tot?` · NT$${fmt(o.tot)}`:''}</span></div><span class="st ${ok?'ok':'no'}">${g.done?'已住':isB(k)?'已訂':'未訂'}</span></a>`};
 let cur=Math.max(0,Math.min(8,todayIdx>=0?todayIdx:LS.get('hk-day',0)));
 function drawDeck(){
  $('deck').innerHTML=D.map((x,i)=>`<article class="card${x.storm?' storm':''}" id="d${i+1}" aria-label="第 ${i+1} 天">
@@ -606,12 +600,12 @@ document.addEventListener('click',e=>{
 function drawStays(anim){
  $('bk').textContent=`已訂 ${nb()} / ${SK.length}`;$('bkbar').style.width=nb()/SK.length*100+'%';
  $('stayList').innerHTML=SK.map(k=>{const g=S[k],o=g.list.find(x=>x.rec),alts=g.list.filter(x=>!x.rec);return `<article class="stay" id="s-${k}">
-  <a href="${LK(o,g)}" class="ph"><img src="img/${o.img}.jpg" alt="${esc(o.nm)}" loading="lazy"><span class="r">★ ${esc(o.r)}</span>${isB(k)?`<span class="seal" style="${anim===k?'':'animation:none'}">已訂</span>`:''}</a>
+  ${o.img?`<a href="${LK(o,g)}" class="ph"><img src="img/${o.img}.jpg" alt="${esc(o.nm)}" loading="lazy"><span class="r">★ ${esc(o.r)}</span>${isB(k)?`<span class="seal" style="${anim===k?'':'animation:none'}">已訂</span>`:''}</a>`:''}
   <div class="sh"><span class="dm">${esc(g.t)}</span><span class="dm">${esc(g.n)}</span></div>
   <h3>${esc(o.nm)}</h3><div class="ar">${esc(o.ar)}</div>
-  <div class="price"><b>NT$${fmt(o.tot)}</b><span>${g.nights} 晚兩人總價 · 每晚約 NT$${fmt(o.tot/g.nights)}</span></div>
-  <div class="acts"><a class="btn p" href="${LK(o,g)}">在 ${o.site||'Airbnb'} 看</a><button type="button" class="btn" data-book="${k}" aria-pressed="${isB(k)}">${isB(k)?'已訂好':'標記已訂'}</button></div>
-  ${alts.length?`<details class="alt"><summary>其他選擇（${alts.length}）</summary>${alts.map(a=>`<a class="mini" href="${LK(a,g)}"><img src="img/${a.img}.jpg" alt="" loading="lazy"><div><b>${esc(a.nm)}</b><span>★ ${esc(a.r)} · NT$${fmt(a.tot)} · ${esc(a.ar)}</span></div></a>`).join('')}</details>`:''}
+  ${g.done?`<div class="price"><b>已住</b><span>價格沒記在這裡</span></div>`:`<div class="price"><b>NT$${fmt(o.tot)}</b><span>${g.nights} 晚兩人總價 · 每晚約 NT$${fmt(o.tot/g.nights)}</span></div>
+  <div class="acts"><a class="btn p" href="${LK(o,g)}">在 ${o.site||'Airbnb'} 看</a><button type="button" class="btn" data-book="${k}" aria-pressed="${isB(k)}">${isB(k)?'已訂好':'標記已訂'}</button></div>`}
+  ${alts.length?`<details class="alt"><summary>其他選擇（${alts.length}）</summary>${alts.map(a=>`<a class="mini" href="${LK(a,g)}">${a.img?`<img src="img/${a.img}.jpg" alt="" loading="lazy">`:''}<div><b>${esc(a.nm)}</b><span>★ ${esc(a.r)} · NT$${fmt(a.tot)} · ${esc(a.ar)}</span></div></a>`).join('')}</details>`:''}
  </article>`}).join('');
 }
 drawStays();
