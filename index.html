@@ -279,7 +279,7 @@ nav.tabs a[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
 
 <section class="view" id="trip" aria-labelledby="h-trip">
  <div class="mapc">
-  <svg id="map" viewBox="0 0 600 360" role="img" aria-label="路線示意圖：從新千歲往東到上士幌跨年，再到釧路、鶴居、阿寒、摩周，回芽室和苫小牧。點紅點切換那一天。"></svg>
+  <svg id="map" viewBox="0 0 600 360" role="img" aria-label="路線示意圖：從新千歲往東到上士幌跨年，再到釧路、摩周湖、阿寒湖，往西經鹿追、芽室、苫小牧到札幌。點紅點切換那一天。"></svg>
   <span class="mapnote">路線示意，非實際道路</span>
  </div>
  <div class="deckbar">
@@ -288,7 +288,7 @@ nav.tabs a[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
  </div>
  <div class="deck" id="deck" tabindex="0" aria-label="每天一張卡片，左右滑動切換"></div>
  <div class="dots" id="dots" role="group" aria-label="選擇天數"></div>
- <p class="lead" style="margin-top:10px;text-align:center;font-size:13px">天氣：日本氣象協會 tenki.jp 12/27 預報</p>
+ <p class="lead" style="margin-top:10px;text-align:center;font-size:13px">天氣：tenki.jp（12/27 全道預報、1/2 弟子屈預報）</p>
 </section>
 
 <section class="view" id="stays" aria-labelledby="h-stays" hidden>
@@ -438,7 +438,7 @@ const F={
 
 
 /* places: [lat, lon] for the schematic map */
-const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],kmh:['上士幌',43.23,143.3],mem:['芽室',42.91,143.05],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],aio:['Aioi',43.47,143.98],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],hso:['細岡',43.11,144.46],kus:['釧路',42.98,144.38],spr:['札幌',43.06,141.35],tei:['手稻',43.12,141.24],kss:['鹿追',43.10,143.06],tes:['弟子屈',43.49,144.46],tkc:['十勝川溫泉',42.97,143.30],sik:['支笏湖',42.77,141.40]};
+const PL={cts:['新千歲',42.79,141.69],chi:['千歲',42.85,141.63],tom:['苫小牧',42.64,141.58],tmm:['トマム',43.06,142.63],shi:['清水',43.01,142.88],obi:['帶廣',42.92,143.2],kmh:['上士幌',43.23,143.3],mem:['芽室',42.91,143.05],asy:['足寄',43.24,143.55],akn:['阿寒湖',43.43,144.1],msh:['摩周湖',43.58,144.53],tsr:['鶴居',43.23,144.32],kus:['釧路',42.98,144.38],spr:['札幌',43.06,141.35],kss:['鹿追',43.10,143.06],tes:['弟子屈',43.49,144.46],tkc:['十勝川溫泉',42.97,143.30],sik:['支笏湖',42.77,141.40]};
 const D=[
  {d:'12/31',w:'四',h:'取車開到上士幌跨年',wx:'全道最穩的一天',h2:2.8,car:'約 3 小時（估計）',stay:'obihiro',path:['cts','chi','tmm','shi','kmh'],tl:[
   ['14:05','抵達新千歲，取車'],
