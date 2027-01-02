@@ -609,7 +609,7 @@ function drawStays(anim){
   ${o.img?`<a href="${LK(o,g)}" class="ph"><img src="img/${o.img}.jpg" alt="${esc(o.nm)}" loading="lazy"><span class="r">★ ${esc(o.r)}</span>${isB(k)?`<span class="seal" style="${anim===k?'':'animation:none'}">已訂</span>`:''}</a>`:''}
   <div class="sh"><span class="dm">${esc(g.t)}</span><span class="dm">${esc(g.n)}</span></div>
   <h3>${esc(o.nm)}</h3><div class="ar">${esc(o.ar)}</div>
-  ${g.done?`<div class="price"><b>已住</b><span>價格沒記在這裡</span></div>`:`<div class="price"><b>NT$${fmt(o.tot)}</b><span>${g.nights} 晚兩人總價 · 每晚約 NT$${fmt(o.tot/g.nights)}</span></div>
+  ${g.done||(g.bk&&!o.tot)?`<div class="price"><b>${g.done?'已住':'已訂'}</b><span>價格沒記在這裡</span></div>`:`<div class="price"><b>NT$${fmt(o.tot)}</b><span>${g.nights} 晚兩人總價 · 每晚約 NT$${fmt(o.tot/g.nights)}</span></div>
   <div class="acts">${(o.url||o.id)?`<a class="btn p" href="${LK(o,g)}">在 ${o.site||'Airbnb'} 看</a>`:''}<button type="button" class="btn" data-book="${k}" aria-pressed="${isB(k)}">${isB(k)?'已訂好':'標記已訂'}</button></div>`}
   ${alts.length?`<details class="alt"><summary>其他選擇（${alts.length}）</summary>${alts.map(a=>`<a class="mini" href="${LK(a,g)}">${a.img?`<img src="img/${a.img}.jpg" alt="" loading="lazy">`:''}<div><b>${esc(a.nm)}</b><span>★ ${esc(a.r)} · NT$${fmt(a.tot)} · ${esc(a.ar)}</span></div></a>`).join('')}</details>`:''}
  </article>`}).join('');
